@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+backend/venv/
+*.db
+backend/uploads/*
+frontend/node_modules/
+frontend/npm_cache/
+frontend/dist/
