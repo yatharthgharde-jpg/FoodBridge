@@ -1,71 +1,106 @@
 # 🍱 FoodBridge – Food Redistribution Platform
 
-## 📌 About the Project
+FoodBridge is a full-stack surplus food redistribution platform connecting **Food Donors, NGOs, Volunteers, and Platform Admins** to reduce food waste and coordinate timely food pickups and deliveries.
 
-FoodBridge is a web-based food redistribution platform that connects food donors, NGOs, and volunteers to reduce food waste and help people in need.
+## ✨ Features
 
-The platform helps coordinate food donations, NGO requirements, and volunteer pickup tasks through a centralized system.
+### 1. Role-Based Workflows
 
-## 🎯 Problem Statement
+**Donors**
+- Post surplus food donations with food type (Veg / Non-Veg), quantity, unit, pickup location and expiry time.
+- Automatic expiry and urgency tracking (Safe, Urgent, Critical, Expired).
+- View, edit, cancel and track donation status history.
+- Track donation progress from Available to Delivered.
 
-A large amount of food gets wasted while many people struggle to access food. FoodBridge aims to reduce this gap by providing a digital platform for efficient food donation and redistribution.
+**NGOs**
+- Browse nearby available donations with interactive map support.
+- Claim donations and track active deliveries.
+- Manage organization profiles and verification details.
 
-## ✨ Key Features
+**Volunteers**
+- Update availability (Available, Busy, Offline).
+- Manage vehicle type and service radius.
+- Browse and accept pickup tasks.
+- Update delivery progress.
 
-- **User Authentication:** Secure login and registration using JWT authentication.
-- **Food Donations:** Manage food donation records.
-- **NGO Management:** Connect NGOs with available food donations.
-- **Volunteer Management:** Manage volunteers involved in food collection and delivery.
-- **Pickup Tasks:** Assign and track food pickup tasks.
-- **Notifications:** Notify relevant users about platform activities.
-- **Dashboard & Analytics:** Display information and statistics using charts.
-- **Map Integration:** Display location-related information using Leaflet and OpenStreetMap.
+**Admins**
+- View platform analytics and reports.
+- Verify or reject NGO registrations.
+- Manage users and suspend accounts.
+- Monitor all donations.
 
-## 🛠️ Technologies Used
+### 2. Platform Capabilities
 
-### Frontend
-- React.js
-- Vite
-- Tailwind CSS
+- JWT-based authentication and role-based route protection.
+- Geolocation and interactive maps using Leaflet.
+- Charts and reporting dashboards using Recharts.
+- In-app notifications for donation claims, task assignments and status updates.
+
+## 🛠️ Tech Stack
+
+**Frontend**
+- React 18.2.0
+- Vite 5.1.6
+- React Router 6.22.3
+- Tailwind CSS 3.4.1
 - Axios
+- Leaflet / React-Leaflet
 - Recharts
-- Leaflet / OpenStreetMap
+- Lucide React
 
-### Backend
+**Backend**
 - Python
-- Flask
-- Flask-SQLAlchemy
-- SQLAlchemy 2.x
-- JWT Authentication
+- Flask 3.0.2
+- Flask-SQLAlchemy 3.1.1
+- Flask-JWT-Extended 4.6.0
+- Flask-CORS 4.0.0
 
-### Database
-- SQLite
+**Database:** SQLite
 
 ## 📂 Project Structure
 
 ```text
-FoodBridge/
-│
+foodbridge_Wt/
 ├── backend/
 │   ├── app/
 │   │   ├── routes/
-│   │   ├── models.py
-│   │   └── ...
-│   ├── uploads/
+│   │   │   ├── admin.py
+│   │   │   ├── auth.py
+│   │   │   ├── donations.py
+│   │   │   ├── ngos.py
+│   │   │   ├── notifications.py
+│   │   │   ├── tasks.py
+│   │   │   └── volunteers.py
+│   │   ├── utils/
+│   │   │   ├── expiry.py
+│   │   │   └── geo.py
+│   │   ├── __init__.py
+│   │   └── models.py
+│   ├── config.py
 │   ├── requirements.txt
 │   ├── run.py
-│   └── config.py
+│   └── seed.py
 │
 ├── frontend/
 │   ├── src/
-│   ├── public/
-│   └── package.json
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
 │
-├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation & Setup
+## ⚙️ Getting Started
+
+### Prerequisites
+- Python 3
+- Node.js and npm
 
 ### 1. Clone the Repository
 
@@ -78,31 +113,30 @@ cd FoodBridge
 
 ```bash
 cd backend
-python -m venv venv
-```
-
-Activate virtual environment:
-
-**Mac/Linux**
-```bash
+python3 -m venv venv
 source venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-Run the backend:
+### 3. Seed Demo Data (Optional)
+
+```bash
+python seed.py
+```
+
+**Note:** The seed script drops and recreates database tables. Use it only when you are okay with resetting the existing demo database.
+
+### 4. Start Backend Server
 
 ```bash
 python run.py
 ```
 
-### 3. Frontend Setup
+Backend URL: `http://127.0.0.1:5001`
 
-Open another terminal:
+### 5. Frontend Setup
+
+Open a new terminal:
 
 ```bash
 cd frontend
@@ -110,17 +144,41 @@ npm install
 npm run dev
 ```
 
-## 🗄️ Database
+Frontend URL: `http://localhost:3000`
 
-FoodBridge uses SQLite with SQLAlchemy ORM for database management.
+The frontend proxies `/api` requests to the Flask backend at `http://127.0.0.1:5001`.
 
-The database manages relationships between users, donors, donations, NGOs, volunteers, pickup tasks, and notifications.
+## 👤 Demo Accounts
+
+After running `python seed.py`, the following demo accounts are available:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@foodbridge.com | password123 |
+| Donor | donor@foodbridge.com | password123 |
+| NGO | ngo@foodbridge.com | password123 |
+| Volunteer | volunteer@foodbridge.com | password123 |
+
+*These credentials are intended only for the seeded demo environment. Never use them for real accounts.*
+
+## 🔗 API Overview
+
+| API Endpoint | Purpose |
+|---|---|
+| `/api/health` | Backend health check |
+| `/api/auth` | Registration, login and profile management |
+| `/api/donations` | Create, list, update, cancel and claim donations |
+| `/api/ngos` | NGO profiles |
+| `/api/volunteers` | Volunteer listing and availability |
+| `/api/tasks` | Pickup task management |
+| `/api/notifications` | Fetch and mark notifications as read |
+| `/api/admin` | Analytics, reports, NGO verification and user management |
 
 ## 🚀 Future Enhancements
 
 - Real-time donation tracking.
 - Improved food donation coordination.
-- More detailed analytics and reporting.
+- Advanced analytics and reporting.
 - Enhanced notification system.
 
 ## 👨‍💻 Developer
@@ -129,8 +187,8 @@ The database manages relationships between users, donors, donations, NGOs, volun
 
 GitHub: [yatharthgharde-jpg](https://github.com/yatharthgharde-jpg)
 
-Project: [FoodBridge](https://github.com/yatharthgharde-jpg/FoodBridge)
+Project Repository: [FoodBridge](https://github.com/yatharthgharde-jpg/FoodBridge)
 
 ---
 
-*FoodBridge – Reducing Food Waste, Feeding Hope.*
+**FoodBridge – Reducing Food Waste, Feeding Hope.**
